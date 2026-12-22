@@ -1,6 +1,7 @@
-const C='dl-ja-v2';
+// 網頁先抓最新版，抓不到才用存好的；語音存整檔，沒訊號也能播（瀏覽器只要一段時從整檔切）。換了語音檔就把下面的號碼加一，不然會聽到舊的
+const C='dl-ja-v5';
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dl-ja-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dl-ja-v')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 async function audio(req){const c=await caches.open(C);let r=await c.match(req.url);
  if(!r){r=await fetch(req.url);if(r.status!=200)return r;await c.put(req.url,r.clone())}
  const m=/bytes=(\d+)-(\d*)/.exec(req.headers.get('range')||'');if(!m)return r;
