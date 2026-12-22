@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ドライバー外国語｜タクシー・送迎のための外国語フレーズ集</title><meta name="description" content="文をタップすると、スマホが外国語で読み上げます。タクシー・ハイヤー・送迎ドライバー向け。無料、登録なし。"><link rel="canonical" href="https://jjptt1980.github.io/driver-lingo/ja/"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<style>
+@font-face{font-family:JJSans;src:url(../jj-sans-400.woff2) format('woff2');font-weight:400}
+@font-face{font-family:JJSans;src:url(../jj-sans-700.woff2) format('woff2');font-weight:700}
+:root{--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--line:#38383a;--t1:#fff;--t2:#b0b0b0;--t3:#8e8e93;--g:#30d158;--gd:#0f3a24;--o:#ff9f0a;--fs:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:JJSans,system-ui,sans-serif;background:var(--bg);color:var(--t1);display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 0}
+button{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none}
+/* 頂端：常用 8 種＋目前語言列 */
+header{flex:none;padding:8px 12px 8px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);position:relative;z-index:2}
+#tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#tabs button,#more-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 0;border:0;border-radius:12px;background:transparent;transition:background .2s,transform .2s cubic-bezier(.3,1.4,.6,1)}
+#tabs button:active,#more-grid button:active{transform:scale(.92)}
+#tabs .fl,#more-grid .fl{font-size:26px;line-height:1}
+#tabs .nm{font-size:11px;line-height:1.1;color:var(--t3);white-space:nowrap}
+#tabs button.on{background:var(--card2)}#tabs button.on .nm{color:var(--t1);font-weight:700}
+#bar{display:flex;align-items:center;gap:8px;margin-top:6px}
+#cur{flex:1;min-width:0;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cur.two{white-space:normal;line-height:1.2;max-height:44px;overflow-wrap:anywhere}
+#pills{display:flex;flex-direction:column;gap:2px}#pills span{font-size:11px;line-height:1.2;text-align:center;color:var(--g);background:var(--gd);border-radius:99px;padding:3px 8px}
+.pillbtn{display:flex;align-items:center;gap:4px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border:0;border-radius:99px;background:var(--card2);font-size:15px}
+.pillbtn svg.i{width:18px;height:18px;color:var(--t2)}
+/* 句子 */
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:4px 12px calc(env(safe-area-inset-bottom) + 34px);overflow-y:auto}
+.s{position:relative;flex:1 0 auto;min-height:56px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 16px;border:0;border-radius:16px;background:var(--card);transition:transform .2s cubic-bezier(.3,1.4,.6,1),background .25s,box-shadow .25s}
+.s:active{transform:scale(.97)}
+.s .tx{flex:1;min-width:0}
+.s .f{font-size:var(--fs);font-weight:700;line-height:1.4;color:var(--t1)}
+.s .z{font-size:15px;line-height:1.3;color:var(--t2);margin-top:2px}
+.s .ic{color:var(--t3)}
+.s.play{background:var(--gd);box-shadow:inset 0 0 0 2px var(--g);animation:pulse 1.2s ease-in-out infinite}
+.s.play .ic{color:var(--g)}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 2px rgba(48,209,88,.35)}}
+.door{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--o);background:rgba(255,159,10,.14);border-radius:99px;padding:2px 8px 2px 6px}
+.door svg.i{width:12px;height:12px}
+.s .ic{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+/* 底部滑出卡（設定、更多語言共用） */
+.ov{position:fixed;inset:0;z-index:8;display:none;background:rgba(0,0,0,.6)}
+.ov.on{display:block;animation:fade .25s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:90dvh;overflow-y:auto;background:var(--card);border-radius:16px 16px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom) + 48px);animation:up .3s cubic-bezier(.3,1.25,.6,1)}
+.grab{width:36px;height:5px;border-radius:3px;background:#48484a;margin:0 auto 8px}
+.sh-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}.sh-top h3{flex:1;margin:0;font-size:17px}
+.xbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:99px;background:var(--card2);color:var(--t2)}
+@keyframes up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}}
+/* 設定 */
+.sw{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}
+.sw .lb{flex:1}.sw .lb b{display:block;font-size:17px}.sw .lb small{display:block;font-size:13px;color:var(--t3);margin-top:2px}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:99px;background:#39393d;position:relative;transition:background .2s;margin:0}
+.sw input::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
+.sw input:checked{background:var(--g)}.sw input:checked::after{transform:translateX(20px)}
+/* 更多語言 */
+#more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#more-grid button{min-height:72px;background:var(--card2)}
+#more-grid .nm{font-size:13px;color:var(--t2)}
+#more-grid button.on{box-shadow:inset 0 0 0 2px var(--g)}
+/* 介面語言 */
+.seg{display:flex;gap:2px;padding:2px;border-radius:12px;background:var(--card2);margin:4px 0 8px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;font-size:15px;color:var(--t2)}
+.seg button.on{background:#636366;color:var(--t1);font-weight:700}
+html[lang=en] #tabs .nm,html[lang=ja] #tabs .nm{font-size:10px;white-space:pre-line}
+/* 日文漢字用系統日文字型，字形才對 */
+html[lang=ja] body,html[lang=en] .f:lang(ja),html[lang=en] .bf:lang(ja){font-family:"Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif}
+html[lang=ja] .f:not(:lang(ja)),html[lang=ja] .bf:not(:lang(ja)){font-family:JJSans,system-ui,sans-serif}
+/* 全螢幕給客人看 */
+#big{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;background:#000;padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);text-align:center}
+#big.on{display:flex;animation:fade .25s}
+#big .bf{font-size:34px;font-weight:700;line-height:1.4}#big .bz{font-size:22px;color:var(--t2);margin-top:18px}
+#big .bbar{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;gap:12px}
+#big .bbar button{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;background:rgba(255,255,255,.14);font-size:17px;font-weight:700;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#big .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 92px);font-size:15px;color:#c7c7cc}
+/* 提示框 */
+#toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 24px);z-index:10;display:none;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:14px;background:rgba(44,44,46,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:15px;animation:up .3s cubic-bezier(.3,1.25,.6,1)}
+#toast.on{display:flex}#toast span{flex:1}#toast button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--g);color:#000;font-weight:700}
+.compact main{gap:6px}.compact .s{padding:7px 14px;min-height:48px}.compact .s .z{font-size:14px}.compact .s .f{line-height:1.3}
+.tight main{gap:4px;padding-top:0}.tight .s{padding:4px 12px}.tight .s .z{font-size:13px;line-height:1.25;margin-top:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+ <div id="tabs"></div>
+ <div id="bar"><div id="cur"></div><div id="pills"></div>
+  <button class="pillbtn" id="morebtn"><span data-t="more"></span><svg class="i"><use href="#i-chevron-down"/></svg></button>
+  <button class="pillbtn" id="tog" data-a="settings"><svg class="i"><use href="#i-settings"/></svg></button></div>
+</header>
+<main id="list"></main>
+<div id="big"></div>
+<div class="ov" id="setov"><div class="sheet"><div class="grab"></div><div class="sh-top"><h3 data-t="settings"></h3><button class="xbtn" data-close data-a="close"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <label class="sw"><span class="lb"><b data-t="slow"></b><small data-t="slowD"></small></span><input type="checkbox" id="slow"></label>
+ <label class="sw"><span class="lb"><b data-t="show"></b><small data-t="showD"></small></span><input type="checkbox" id="show"></label>
+ <label class="sw"><span class="lb"><b data-t="doorS"></b><small data-t="doorD"></small></span><input type="checkbox" id="door"></label>
+ <div hidden id="uiseg"></div>
+</div></div>
+<div class="ov" id="moreov"><div class="sheet"><div class="grab"></div><div class="sh-top"><h3 data-t="pick"></h3><button class="xbtn" data-close data-a="close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="more-grid"></div></div></div>
+<div id="toast"><span></span><button data-t="retry"></button></div>
+<script>window.onerror=(m,s,l)=>{const t=document.getElementById('toast');t.querySelector('span').textContent=(window.T?T.err:'Error: ')+m+' @'+l;t.classList.add('on')}</script>
+<script src="data.js"></script><script src="i18n.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// 圖示：Lucide（ISC 授權，www/icons/LICENSE-lucide.txt），載入後插進頁面給 <use> 用
+fetch('icons/icons.svg').then(r=>r.text()).then(t=>document.body.insertAdjacentHTML('afterbegin',t)).catch(()=>{});
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+// 介面語言：設定選的優先，沒選就跟手機；網址加 ?ui=en 可直接看
+const store={get:k=>{try{return localStorage[k]}catch(e){}},set:(k,v)=>{try{localStorage[k]=v}catch(e){}}};
+const uiAuto=()=>{for(const l of navigator.languages||[navigator.language]){const k=String(l).slice(0,2).toLowerCase();if(I18N[k])return k}return 'en'};
+const uiSet=()=>I18N[store.get('ui')]?store.get('ui'):'';
+const uiQ=new URLSearchParams(location.search).get('ui');
+let UI='ja',NM;
+const mean=(id,i)=>UI=='zh'?LANGS.find(l=>l.id==id).s[i][1].replace('【開門】',''):MEAN[UI][id][i];
+const shown=()=>LANGS.filter(l=>!T.hide.includes(l.id));
+const RTL=['ar','ur'];
+let recent,cur;
+// 換介面語言：每種介面各記自己的常用 8 種和上次選的語言（中文沿用舊的記錄名稱）
+const rk=()=>UI=='zh'?'recent':'recent-'+UI,lk=()=>UI=='zh'?'lang':'lang-'+UI;
+function setUI(){window.T=I18N[UI];NM=NAMES[UI];document.documentElement.lang=T.html;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+ document.querySelectorAll('[data-a]').forEach(e=>{if(T[e.dataset.a])e.setAttribute('aria-label',T[e.dataset.a])});
+ const ok=id=>shown().some(l=>l.id==id);
+ try{recent=JSON.parse(store.get(rk())||'null')}catch(e){recent=null}
+ if(!Array.isArray(recent)||recent.length!=8||!recent.every(ok))recent=T.fav.slice();
+ cur=location.hash.slice(1).split('~')[0];if(!ok(cur))cur=store.get(lk());if(!ok(cur))cur=UI=='zh'?'en-US':T.fav[0];
+ $('door').checked=store.get('door')?store.get('door')=='1':T.doorOn;
+ $('uiseg').innerHTML=[['',T.auto],['zh','中文'],['en','English'],['ja','日本語']].map(x=>`<button data-u="${x[0]}" class="${x[0]==uiSet()?'on':''}">${x[1]}</button>`).join('')}
+$('uiseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;store.set('ui',b.dataset.u);UI=uiSet()||uiAuto();stop();setUI();pills();render()};
+const L=()=>LANGS.find(l=>l.id==cur);
+['slow','show','door'].forEach(k=>{const e=$(k);if(k!='door')e.checked=store.get(k)=='1';e.onchange=()=>{store.set(k,e.checked?'1':'0');pills();render()}});
+function pills(){$('pills').innerHTML=[['slow',T.slowP],['show',T.showP]].filter(x=>$(x[0]).checked).map(x=>`<span>${x[1]}</span>`).join('')}
+function pick(id){cur=id;store.set(lk(),id);if(!recent.includes(id)){recent[7]=id;store.set(rk(),JSON.stringify(recent))}stop();render()}
+function render(){const l=L();
+ $('tabs').innerHTML=recent.map(id=>{const x=LANGS.find(z=>z.id==id);return `<button class="${id==cur?'on':''}" data-id="${id}"><span class="fl">${x.flag}</span><span class="nm">${NM[id][1]}</span></button>`}).join('');
+ $('cur').textContent=l.flag+' '+NM[cur][0];
+ const icon=$('show').checked?'maximize-2':'volume-2',rtl=RTL.includes(cur);
+ $('list').innerHTML=l.s.map((x,i)=>{const d=x[1].startsWith('【開門】');if(d&&!$('door').checked)return '';return `<button class="s${rtl?' rtl':''}" data-i="${i}"><div class="tx"><div class="f" dir="auto" lang="${l.tts}">${x[0]}</div><div class="z">${mean(cur,i)}</div></div><span class="ic">${d?`<span class="door">${ic('door-open')}${T.door}</span>`:''}${ic(icon)}</span></button>`}).join('');
+ fit()}
+// 一頁放得下：外文字從 20px 往下縮，最小 16px
+function fit(){const m=$('list'),B=document.body,c=$('cur');let f=20,n=20;B.classList.remove('compact','tight');B.style.setProperty('--fs',f+'px');
+ const over=()=>m.scrollHeight>m.clientHeight+1;
+ while(over()&&f>16){f--;B.style.setProperty('--fs',f+'px')}
+ if(over())B.classList.add('compact');if(over())B.classList.add('tight'); // 字縮到 16 還放不下：分兩段收緊間距（小手機）
+ if(over())B.style.setProperty('--fs','15px');
+ c.classList.remove('two');c.style.fontSize=n+'px';while(c.scrollWidth>c.clientWidth+1&&n>15)c.style.fontSize=--n+'px';
+ if(c.scrollWidth>c.clientWidth+1)c.classList.add('two')} // 語言全名太長：先縮字，再不夠就分兩行
+addEventListener('resize',fit);
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)};
+// 播音：每句都播事先錄好的語音；慢速播另外錄的慢速檔；台語、客語沒有，網頁版用 0.75 倍
+const SLOWFILES=LANGS.map(l=>l.id).filter(id=>!['nan','hak'].includes(id)); // 台語、客語沒有慢速檔
+let au,lastId,playing;
+function stop(){if(au)au.pause();const NA=nat();if(NA&&lastId)NA.stop({assetId:lastId}).catch(()=>{});document.querySelectorAll('.s.play').forEach(x=>x.classList.remove('play'))}
+function nat(){return window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins.NativeAudio}
+function playClip(id,slow,done){const lid=id.replace(/-\d+$/,''),hasSlow=slow&&SLOWFILES.includes(lid);
+ const path=(hasSlow?'audio/slow/':'audio/')+id+'.mp3',aid=(hasSlow?'slow-':'')+id,NA=nat();playing=[id,slow,done];
+ if(au)au.pause();if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}
+ const fail=err=>{done&&done();toast(navigator.onLine===false?T.offline:T.fail+err)};
+ if(NA){(lastId?NA.stop({assetId:lastId}).catch(()=>{}):Promise.resolve())
+  .then(()=>NA.preload({assetId:aid,assetPath:'public/'+path,volume:1.0}).catch(e=>{if(!/exist/i.test(e.message||''))throw e}))
+  .then(()=>{lastId=aid;return NA.play({assetId:aid})}).then(()=>done&&setTimeout(done,2500)).catch(e=>fail(e.message||e));return}
+ au=new Audio(path);if(slow&&!hasSlow){au.playbackRate=.75;au.preservesPitch=true}
+ au.onended=()=>done&&done();au.onerror=()=>fail(T.nofile);au.play().catch(e=>{if(e.name!='AbortError')fail(e.message||e)})}
+function toast(msg){const t=$('toast');t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5000)}
+$('toast').querySelector('button').onclick=()=>{$('toast').classList.remove('on');if(playing)playClip(...playing)};
+// 點句子
+$('list').onclick=e=>{const b=e.target.closest('.s');if(!b)return;const i=+b.dataset.i;
+ stop();b.classList.add('play');const id=`${cur}-${i}`;
+ if($('show').checked)openBig(i);
+ playClip(id,$('slow').checked,()=>b.classList.remove('play'))};
+// 全螢幕給客人看
+function openBig(i){const x=L().s[i];
+ $('big').innerHTML=`<div class="bf" dir="auto" lang="${L().tts}">${x[0]}</div><div class="bz">${mean(cur,i)}</div><div class="hint">${T.hint}</div>
+ <div class="bbar"><button data-a="again">${ic('rotate-ccw')}${T.again}</button><button data-a="close">${ic('x')}${T.close}</button></div>`;
+ $('big').classList.add('on');$('big').onclick=e=>{const a=e.target.closest('button');
+  if(a&&a.dataset.a=='again')return playClip(`${cur}-${i}`,$('slow').checked);
+  stop();$('big').classList.remove('on')}}
+// 底部滑出卡：點背景、按 ✕、往下拉都會關
+function sheetOpen(ov){$(ov).classList.add('on')}
+function sheetClose(ov){$(ov).classList.remove('on')}
+document.querySelectorAll('.ov').forEach(ov=>{ov.addEventListener('click',e=>{if(e.target==ov||e.target.closest('[data-close]'))sheetClose(ov.id)});
+ let y0=null;const sh=ov.querySelector('.sheet');
+ sh.addEventListener('touchstart',e=>{y0=sh.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d>0)sh.style.transform=`translateY(${d}px)`},{passive:true});
+ sh.addEventListener('touchend',e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;sh.style.transform='';y0=null;if(d>90)sheetClose(ov.id)})});
+$('tog').onclick=()=>sheetOpen('setov');
+$('morebtn').onclick=()=>{$('more-grid').innerHTML=shown().map(x=>`<button class="${x.id==cur?'on':''}" data-id="${x.id}"><span class="fl">${x.flag}</span><span class="nm">${UI=='en'&&!['cmn','nan'].includes(x.id)?NM[x.id][0]:NM[x.id][1].replace('\n','')}</span></button>`).join('');sheetOpen('moreov')};
+$('more-grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.id);sheetClose('moreov')};
+setUI();pills();render();
+if(location.hash.includes('~')){$('show').checked=true;setTimeout(()=>document.querySelectorAll('.s')[+location.hash.split('~')[1]].click(),300)}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')&&!nat())navigator.serviceWorker.register('sw.js');
+</script></body></html>

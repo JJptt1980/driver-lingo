@@ -12,5 +12,11 @@
 - 安卓手機專用 App：到 [Releases](https://github.com/JJptt1980/driver-lingo/releases/latest) 下載 APK 安裝（Android 8 以上）
 - 介紹頁：https://jjptt1980.github.io/driver-lingo/landing/
 
+## 日本語版
+タクシー・ハイヤー・送迎ドライバーのための外国語フレーズ集です。文をタップすると、スマホが外国語で読み上げます（18の言語、無料、登録なし）。
+- 使う：https://jjptt1980.github.io/driver-lingo/ja/
+- 紹介ページ：https://jjptt1980.github.io/driver-lingo/landing/ja/
+- 必要なフレーズがあれば、Issues でお知らせください。
+
 ## 授權
 程式 MIT；字型 JJSans 依 OFL（見 www/OFL.txt）；外語語音由 Microsoft Edge 線上語音（Neural）產生；台語語音由意傳科技台語語音合成（hapsing.ithuan.tw）產生；客語語音由客家委員會「臺灣客語語音資料庫」語音合成（speech.hakka.gov.tw，四縣腔）產生。
