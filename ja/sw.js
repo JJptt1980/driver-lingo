@@ -1,4 +1,4 @@
-const C='dl-ja-v1';
+const C='dl-ja-v2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dl-ja-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 async function audio(req){const c=await caches.open(C);let r=await c.match(req.url);
